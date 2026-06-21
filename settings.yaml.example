@@ -1,0 +1,7 @@
+postgres:
+  polylit:
+    host: localhost
+    port: 5432
+    database: your_database_name
+    username: your_username
+    password: your_password
