@@ -5,6 +5,7 @@ __pycache__/
 .env.*
 settings.yaml
 *.csv
+!benchmark/*.csv
 *.xlsx
 *.xls
 *.json
