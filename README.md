@@ -90,23 +90,32 @@ Open `http://localhost:8501`, select Graph or Vector mode from the sidebar, conf
 
 ## Database schema (required tables)
 
-| Table | Used by |
-|---|---|
-| `papers` | Paper metadata (doi, title) |
-| `paper_texts` | Paragraph-level text chunks |
-| `knowledge_graph_entity_tuples` | Extracted KG triples |
-| `knowledge_graph_canonical_entities` | Canonicalised entity mappings |
+
+| Table                                  | Used by                                  |
+| -------------------------------------- | ---------------------------------------- |
+| `papers`                               | Paper metadata (doi, title)              |
+| `paper_texts`                          | Paragraph-level text chunks              |
+| `knowledge_graph_entity_tuples`        | Extracted KG triples                     |
+| `knowledge_graph_canonical_entities`   | Canonicalised entity mappings            |
 | `knowledge_graph_canonical_embeddings` | Entity embeddings for canonical matching |
-| `vector_rag_embeddings` | Section-level embeddings for VectorRAG |
-| `rag_api_requests` | Query + response logging |
-| `rag_query_log` | Session-level query logging + feedback |
+| `vector_rag_embeddings`                | Section-level embeddings for VectorRAG   |
+| `rag_api_requests`                     | Query + response logging                 |
+| `rag_query_log`                        | Session-level query logging + feedback   |
+
+
+## Benchmark
+
+113 question-answer pairs over PHA and biodegradable polymer literature are provided in `[benchmark/pha_benchmark_113_questions.csv](benchmark/pha_benchmark_113_questions.csv)`. Each row contains the source paper DOI, the paper section, the question, and the expected answer. Source paper texts are not included as they are subject to publisher copyright - use the DOI to retrieve them via your institution.
 
 ## Models used
 
-| Component | Model |
-|---|---|
-| Entity extraction | GPT-4o-mini or Llama 3.1 70B (via Ollama) |
-| Canonical matching | all-MiniLM-L6-v2 (sentence-transformers) |
-| Cross-encoder reranking | cross-encoder/ms-marco-MiniLM-L-6-v2 |
-| VectorRAG embeddings | Qwen/Qwen3-Embedding-4B |
-| Answer generation | GPT-4o-mini (default) or Llama 3.1 70B |
+
+| Component               | Model                                     |
+| ----------------------- | ----------------------------------------- |
+| Entity extraction       | GPT-4o-mini or Llama 3.1 70B (via Ollama) |
+| Canonical matching      | all-MiniLM-L6-v2 (sentence-transformers)  |
+| Cross-encoder reranking | cross-encoder/ms-marco-MiniLM-L-6-v2      |
+| VectorRAG embeddings    | Qwen/Qwen3-Embedding-4B                   |
+| Answer generation       | GPT-4o-mini (default) or Llama 3.1 70B    |
+
+
